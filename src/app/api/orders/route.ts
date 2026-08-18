@@ -1,0 +1,175 @@
+import { NextResponse } from 'next/server';
+import { getDbClient } from '@/lib/db';
+import { sanitizeString, validateEmail, validatePhone } from '@/lib/validation';
+import { DiamondService } from '@/services/diamondService';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET() {
+  const db = getDbClient();
+  try {
+    const orders = await db.order.findMany();
+    return NextResponse.json(orders);
+  } catch (e) {
+    console.error("API Get orders failure:", e);
+    return NextResponse.json({ error: "Failed to read order logs" }, { status: 500 });
+  }
+}
+
+export async function POST(req: Request) {
+  const db = getDbClient();
+  try {
+    const body = await req.json();
+    const { shippingName, shippingEmail, shippingPhone, shippingAddress, shippingCity, shippingZip, items } = body;
+
+    // Validate parameter presence
+    if (!shippingName || !shippingEmail || !shippingAddress || !shippingCity || !shippingZip) {
+      return NextResponse.json({ error: "Invalid shipping parameters: Missing required parameters" }, { status: 400 });
+    }
+
+    // Validate email layout
+    const sanitizedEmail = sanitizeString(shippingEmail);
+    if (!validateEmail(sanitizedEmail)) {
+      return NextResponse.json({ error: "Invalid shipping email address format" }, { status: 400 });
+    }
+
+    // Validate phone layout
+    const sanitizedPhone = sanitizeString(shippingPhone || '');
+    if (shippingPhone && !validatePhone(sanitizedPhone)) {
+      return NextResponse.json({ error: "Invalid shipping phone number format" }, { status: 400 });
+    }
+
+    // Validate items layout
+    if (!Array.isArray(items) || items.length === 0) {
+      return NextResponse.json({ error: "Order items list cannot be empty" }, { status: 400 });
+    }
+
+    // Server-side price verification and database operations executed inside a transaction
+    const order = await db.$transaction(async (tx: any) => {
+      let calculatedTotal = 0;
+      const validatedItems = [];
+
+      for (const itm of items) {
+        let itemPrice = 0;
+        let customConfigId: string | null = null;
+        
+        if (itm.customConfig) {
+          // Calculate setting price on the server side
+          let base = 800;
+          const { category, shape, setting, metal, size, diamondId } = itm.customConfig;
+          const attachedDiamondId = diamondId;
+
+          switch (setting) {
+            case 'Solitaire': base += 0; break;
+            case 'Cathedral': base += 250; break;
+            case 'Vintage': base += 450; break;
+            case 'Pavé': base += 550; break;
+            case 'Halo': base += 700; break;
+            case 'Three Stone': base += 900; break;
+            default: base += 0; break;
+          }
+
+          switch (metal) {
+            case 'Yellow Gold': base += 450; break;
+            case 'Rose Gold': base += 450; break;
+            case 'White Gold': base += 500; break;
+            case 'Platinum': base += 1100; break;
+            default: base += 500; break;
+          }
+
+          if (category === 'Custom Jewelry') base += 300;
+
+          itemPrice = base;
+
+          // If a diamond is attached to this custom configuration
+          if (attachedDiamondId) {
+            const diamond = await DiamondService.getById(attachedDiamondId);
+            if (diamond) {
+              itemPrice += diamond.price;
+            } else {
+              throw new Error(`Custom diamond not found in active registries: ${attachedDiamondId}`);
+            }
+          }
+
+          // Create configuration record inside transaction
+          const configRecord = await tx.configuration.create({
+            data: {
+              category: category || 'Engagement Rings',
+              shape: shape || 'Round',
+              setting: setting || 'Solitaire',
+              metal: metal || 'White Gold',
+              size: size || '6.5',
+              diamondVdbId: attachedDiamondId || null,
+              price: itemPrice
+            }
+          });
+          customConfigId = configRecord.id;
+
+        } else if (itm.productId) {
+          const product = await tx.product.findUnique({ where: { id: itm.productId } });
+          if (!product) {
+            throw new Error(`Product not found: ${itm.productId}`);
+          }
+          itemPrice = product.price;
+        } else if (itm.diamondId) {
+          const diamond = await tx.diamond.findUnique({ where: { id: itm.diamondId } });
+          if (diamond) {
+            itemPrice = diamond.price;
+          } else {
+            const diamondRecord = await DiamondService.getById(itm.diamondId);
+            if (diamondRecord) {
+              itemPrice = diamondRecord.price;
+            } else {
+              throw new Error(`Diamond not found in active registries: ${itm.diamondId}`);
+            }
+          }
+        } else {
+          throw new Error("Each order item must specify a productId, diamondId, or customConfig");
+        }
+
+        const quantity = parseInt(itm.quantity?.toString() || '1') || 1;
+        if (quantity <= 0) {
+          throw new Error("Quantity must be a positive integer");
+        }
+
+        calculatedTotal += itemPrice * quantity;
+        validatedItems.push({
+          productId: itm.productId || null,
+          diamondId: itm.diamondId || null,
+          customConfigId,
+          quantity,
+          price: itemPrice
+        });
+      }
+
+      // Sanitize shipping fields
+      const sanitizedName = sanitizeString(shippingName);
+      const sanitizedAddress = sanitizeString(shippingAddress);
+      const sanitizedCity = sanitizeString(shippingCity);
+      const sanitizedZip = sanitizeString(shippingZip);
+
+      const orderNumber = `JD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      return await tx.order.create({
+        data: {
+          orderNumber,
+          total: calculatedTotal,
+          shippingName: sanitizedName,
+          shippingEmail: sanitizedEmail,
+          shippingPhone: sanitizedPhone,
+          shippingAddress: sanitizedAddress,
+          shippingCity: sanitizedCity,
+          shippingZip: sanitizedZip,
+          items: {
+            create: validatedItems
+          }
+        }
+      });
+    });
+
+    return NextResponse.json(order);
+  } catch (e) {
+    console.error("API Create order failure:", e);
+    return NextResponse.json({ error: "Failed to compile order registry" }, { status: 500 });
+  }
+}

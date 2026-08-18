@@ -1,0 +1,17 @@
+- [x] Create `ToastContext.tsx`
+- [x] Update `layout.tsx` to include `ToastProvider`
+- [x] Update `Header.tsx` to use `useToast`
+- [x] Update `src/app/profile/page.tsx` to use `useToast`
+- [x] Update `src/app/diamonds/page.tsx` to use `useToast`
+- [x] Create `src/components/InternationalPopup.tsx` geolocation detection modal
+- [x] Update `src/components/Header.tsx` to support `IN / INR` and render the popup
+- [x] Update pricing formatters in `page.tsx` (Home, Cart, Checkout, Products, Profile)
+- [x] Integrate Shopify Storefront API and remove Supabase dependencies
+- [x] Remove legacy VDB shims, types, and references from codebase
+- [x] Rebrand platform to Comprar Más Jewellers & Apparel (@comprarmas_official)
+- [x] Implement 8 Core Service Pillars: Commissions, Custom Pieces, Grillz, Repairs, Stone Replacement, Retail, Resale, Sponsorships
+- [x] Create dedicated Custom Grillz Studio at `/grillz` with interactive tooth count, metal purity, and impression kit toggle
+- [x] Create dedicated Services portal at `/services` covering all 8 offerings & concierge consultation forms
+- [x] Update Header, Footer, Preloader, and Layout metadata for @comprarmas_official
+- [x] Implement live Instagram showcase grid displaying real drop photos and direct @comprarmas_official links
+- [x] Update Homepage hero banners and service action matrix

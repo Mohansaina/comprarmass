@@ -1,0 +1,224 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "email": "admin@jdjewel.com",
+      "passwordHash": "$2b$10$UoW1iL39X1Q1eE4m3lP7fObT4m2V4o7W9l6E5r5Y5z5w5e5r5t5y",
+      "name": "Mohan Saina",
+      "role": "ADMIN",
+      "createdAt": "2026-06-13T19:38:18.787Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "title": "Classic Diamond Solitaire Ring",
+      "category": "engagement rings",
+      "material": "18k White Gold",
+      "price": 3500,
+      "rating": 4.9,
+      "reviewsCount": 2,
+      "image": "/assets/images/500288698_1229972801842035_6145526371360903892_n.jpg",
+      "thumbnails": [
+        "/assets/images/500288698_1229972801842035_6145526371360903892_n.jpg"
+      ],
+      "description": "A timeless symbol of love. This elegant engagement ring features a stunning certified round brilliant-cut diamond, masterfully set in a classic polished 4-prong setting on a slender 18k white gold band.",
+      "specs": "{\"metal\":\"18k White Gold\",\"stone\":\"Round Brilliant Natural Diamond (1.20 Carats, Color F, Clarity VVS2)\",\"setting\":\"Classic 4-Prong Solitaire\",\"width\":\"1.8mm\",\"certification\":\"GIA Certified\"}",
+      "care": "Clean regularly with warm soapy water and a soft toothbrush. Avoid harsh chemicals."
+    },
+    {
+      "id": "prod-2",
+      "title": "Vintage Oval Halo Diamond Ring",
+      "category": "engagement rings",
+      "material": "18k Yellow Gold",
+      "price": 4800,
+      "rating": 4.9,
+      "reviewsCount": 2,
+      "image": "/assets/images/500288698_1229972801842035_6145526371360903892_n.jpg",
+      "thumbnails": [
+        "/assets/images/500288698_1229972801842035_6145526371360903892_n.jpg"
+      ],
+      "description": "Exquisite antique romance. A gorgeous oval brilliant-cut diamond sits encircled by a delicate halo of pave diamonds, completed by a diamond-set shank crafted in solid 18k yellow gold.",
+      "specs": "{\"metal\":\"18k Yellow Gold\",\"stone\":\"Oval Cut Diamond (1.50 Carats total, Color G, Clarity VS1)\",\"setting\":\"Vintage Halo Shared Prong\",\"width\":\"2.0mm\",\"certification\":\"GIA Certified\"}",
+      "care": "Avoid rough impacts. Clean with warm soapy water and dry with a lint-free cloth."
+    },
+    {
+      "id": "prod-3",
+      "title": "Classic Comfort-Fit Wedding Band",
+      "category": "wedding bands",
+      "material": "Platinum",
+      "price": 950,
+      "rating": 4.8,
+      "reviewsCount": 2,
+      "image": "/assets/images/502959115_1891856875001496_4642517900112077570_n.jpg",
+      "thumbnails": [
+        "/assets/images/502959115_1891856875001496_4642517900112077570_n.jpg"
+      ],
+      "description": "An everlasting promise. Expertly forged in pure, hypoallergenic platinum, this 4mm wedding ring features a curved comfort-fit interior and a high-polish exterior mirror finish.",
+      "specs": "{\"metal\":\"950 Platinum\",\"stone\":\"None\",\"setting\":\"Comfort-Fit Plain Band\",\"width\":\"4mm\",\"finish\":\"High-Polish Mirror Finish\"}",
+      "care": "Wipe with a soft polishing cloth. Professional polishing is recommended once a year."
+    },
+    {
+      "id": "prod-4",
+      "title": "Diamond-Set Wedding Band",
+      "category": "wedding bands",
+      "material": "18k Rose Gold",
+      "price": 1600,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/502959115_1891856875001496_4642517900112077570_n.jpg",
+      "thumbnails": [
+        "/assets/images/502959115_1891856875001496_4642517900112077570_n.jpg"
+      ],
+      "description": "A modern look with vintage warmth. Hand-crafted in 18k rose gold, this band is set with a half-circle of brilliant-cut round diamonds in a clean, flush-bead channel setting.",
+      "specs": "{\"metal\":\"18k Rose Gold\",\"stone\":\"Round Brilliant Diamonds (0.35 Carats total, Color F-G, Clarity VS)\",\"setting\":\"Half Eternity Channel Setting\",\"width\":\"2.5mm\"}",
+      "care": "Clean using warm water, mild soap, and a soft toothbrush. Rinse and dry thoroughly."
+    },
+    {
+      "id": "prod-5",
+      "title": "Full Diamond Eternity Ring",
+      "category": "rings",
+      "material": "18k White Gold",
+      "price": 2800,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/623095774_18125755780557056_7158002321520812888_n.jpg",
+      "thumbnails": [
+        "/assets/images/623095774_18125755780557056_7158002321520812888_n.jpg"
+      ],
+      "description": "Continuous, unbroken fire. This luxury eternity ring features a full circle of matched round brilliant diamonds, securely held in a low-profile shared prong setting.",
+      "specs": "{\"metal\":\"18k White Gold\",\"stone\":\"Matched Round Brilliant Natural Diamonds (2.50 Carats total, Color F, Clarity VS1)\",\"setting\":\"Shared Prong Full Eternity\",\"width\":\"3.0mm\"}",
+      "care": "Avoid wearing while performing manual tasks to protect the full-circle stone settings."
+    },
+    {
+      "id": "prod-6",
+      "title": "Brilliant Diamond Stud Earrings",
+      "category": "earrings",
+      "material": "18k White Gold & Diamonds",
+      "price": 1950,
+      "rating": 4.8,
+      "reviewsCount": 1,
+      "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop"
+      ],
+      "description": "The quintessential jewelry staple. Features two matched round brilliant-cut diamonds, set in solid 18k white gold 4-prong basket settings with premium threaded screw-back posts.",
+      "specs": "{\"metal\":\"18k White Gold\",\"stone\":\"Two Matched Round Brilliant Diamonds (1.00 Carat total, Color E-F, Clarity VVS2)\",\"setting\":\"4-Prong Basket Post\",\"closure\":\"Threaded Screw Back\"}",
+      "care": "Regularly check screw backs to ensure tightness. Clean with an ultrasonic cleaner or jewelry solution."
+    },
+    {
+      "id": "prod-7",
+      "title": "Diamond Hoop Earrings",
+      "category": "earrings",
+      "material": "18k Yellow Gold",
+      "price": 2400,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop",
+      "thumbnails": [
+        "https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=600&auto=format&fit=crop"
+      ],
+      "description": "Understated glamour. These classic 15mm hoop earrings are beautifully paved with micro-round diamonds on both the outer and inner front faces, reflecting light from every angle.",
+      "specs": "{\"metal\":\"18k Yellow Gold\",\"stone\":\"Round Brilliant Diamonds (1.20 Carats total, Color F, Clarity VS1)\",\"setting\":\"In-and-Out Micro Pave Hoops\",\"diameter\":\"15mm\"}",
+      "care": "Always close the lock securely. Wipe clean with a soft cloth after wearing."
+    },
+    {
+      "id": "prod-8",
+      "title": "Solid Gold Cable Chain",
+      "category": "necklaces",
+      "material": "18k Yellow Gold",
+      "price": 850,
+      "rating": 4.8,
+      "reviewsCount": 1,
+      "image": "/assets/images/640917534_1491710782527516_7413562406170824663_n.jpg",
+      "thumbnails": [
+        "/assets/images/640917534_1491710782527516_7413562406170824663_n.jpg"
+      ],
+      "description": "A fluid chain built for layering. Forged in solid 18k yellow gold, this cable link chain offers a classic silhouette, hand-polished and completed with a lobster claw clasp.",
+      "specs": "{\"metal\":\"Solid 18k Yellow Gold\",\"width\":\"1.5mm\",\"length\":\"18 inches\",\"clasp\":\"Lobster Claw Clasp\"}",
+      "care": "Store flat in a fabric-lined box. Remove before sleeping to prevent link bending."
+    },
+    {
+      "id": "prod-9",
+      "title": "Classic Solitaire Diamond Pendant",
+      "category": "pendants",
+      "material": "18k White Gold",
+      "price": 1250,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/499601723_1123628196153982_5964509621593198443_n.jpg",
+      "thumbnails": [
+        "/assets/images/499601723_1123628196153982_5964509621593198443_n.jpg"
+      ],
+      "description": "An elegant centerpiece. A brilliant-cut round diamond floats on a fine 18k white gold chain, held in a delicate 4-prong setting that maximizes the entry of light.",
+      "specs": "{\"metal\":\"18k White Gold\",\"stone\":\"Round Brilliant Natural Diamond (0.50 Carats, Color F, Clarity VS2)\",\"setting\":\"Classic 4-Prong Bail\",\"chain\":\"Included 16 inch cable chain\"}",
+      "care": "Store separately from other jewelry items to prevent scratching. Clean with mild soapy water."
+    },
+    {
+      "id": "prod-10",
+      "title": "Diamond Tennis Bracelet",
+      "category": "bracelets",
+      "material": "18k White Gold & Diamonds",
+      "price": 4500,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/498699131_2986753871486070_5423507970220177199_n.jpg",
+      "thumbnails": [
+        "/assets/images/498699131_2986753871486070_5423507970220177199_n.jpg"
+      ],
+      "description": "A stream of brilliant light. Composed of 62 hand-set, perfectly matched round diamonds, this 7-inch tennis bracelet is structured in 18k white gold with a custom safety lock clasp.",
+      "specs": "{\"metal\":\"18k White Gold\",\"stone\":\"Matched Round Brilliant Natural Diamonds (4.00 Carats total, Color E-F, Clarity VVS2)\",\"setting\":\"4-Prong Tennis Line\",\"length\":\"7 inches\",\"closure\":\"Double safety clasp\"}",
+      "care": "Inspect clasp function regularly. Clean with warm soapy water and a soft micro-fiber cloth."
+    },
+    {
+      "id": "prod-11",
+      "title": "Bespoke Sapphire & Diamond Cluster Ring",
+      "category": "custom",
+      "material": "Platinum",
+      "price": 6200,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/gemstones_banner.png",
+      "thumbnails": [
+        "/assets/images/gemstones_banner.png"
+      ],
+      "description": "Royal blue sophistication. Hand-crafted in platinum, this ring centers a vibrant oval-cut Royal Blue sapphire, surrounded by a custom halo of pear-cut and round diamonds.",
+      "specs": "{\"metal\":\"950 Platinum\",\"stone\":\"Oval Cut Sapphire (2.20 Carats) & Pear-Cut Diamonds (1.10 Carats total)\",\"setting\":\"Bespoke Cluster Prong\"}",
+      "care": "Sapphire is durable, but keep away from strong acids and abrasive cleaners."
+    },
+    {
+      "id": "prod-12",
+      "title": "Bespoke Emerald Cut Diamond Pendant",
+      "category": "custom",
+      "material": "18k Yellow Gold",
+      "price": 7500,
+      "rating": 4.9,
+      "reviewsCount": 1,
+      "image": "/assets/images/gemstones_banner.png",
+      "thumbnails": [
+        "/assets/images/gemstones_banner.png"
+      ],
+      "description": "Architectural art deco. Features a striking, high-clarity emerald-cut diamond, set in a custom solid 18k yellow gold bezel that suspends from a heavy gold bail.",
+      "specs": "{\"metal\":\"18k Yellow Gold\",\"stone\":\"Emerald Cut Natural Diamond (2.00 Carats, Color G, Clarity VVS1)\",\"setting\":\"Minimalist Bezel setting\"}",
+      "care": "Store separately. Gently polish with a gold polishing cloth to restore gold luster."
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "productId": "prod-1",
+      "author": "Evelyn K.",
+      "rating": 5,
+      "date": "May 12, 2026",
+      "comment": "Breathtaking quality. The VVS diamonds sparkle like crazy under any light. The gold has a nice heavy weight."
+    },
+    {
+      "id": "rev-2",
+      "productId": "prod-2",
+      "author": "Marcus T.",
+      "rating": 5,
+      "date": "April 28, 2026",
+      "comment": "Custom work is outstanding. The setting is flawless and the detail is insane."
+    }
+  ]
+}
